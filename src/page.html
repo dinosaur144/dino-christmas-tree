@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>拾光圣诞 · 把回忆藏进一树星光</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23efcf93' d='M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0'/%3E%3C/svg%3E"><!-- styles --></head>
+<body>
+<!-- 互动树来源 https://github.com/Iris-change/shiguang-christmas-tree -->
+<small hidden id="creator-credit"></small>
+<noscript><style>#opening,#tree-app{display:none}body{padding:12vh 8vw;color:#eddbb4;line-height:1.8}</style>当前预览无法运行互动网页。请先保存完整的 HTML 文件，再用支持 JavaScript 和 WebGL 2 的浏览器打开。</noscript>
+<section id="opening" aria-label="鎏金星河 · 圣夜织梦">
+  <video id="movie" muted playsinline preload="auto" {{movie}} aria-label="银金粒子汇成圣诞树，烟花绽放"></video>
+  <section id="studio" hidden aria-label="录屏准备">
+    <div class="standby">
+      <div class="studio-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0"/></svg></div>
+      <small>A LITTLE CHRISTMAS MAGIC</small>
+      <h1>拾光圣诞</h1>
+      <p id="studio-status" role="status">正在准备开场和相册…</p>
+      <div class="take-actions">
+        <button id="standby" disabled>全屏待录 <kbd>F</kbd></button>
+        <button id="roll" disabled>播放开场 <kbd>空格</kbd></button>
+      </div>
+      <p class="take-help">按 F 隐藏界面，开始录屏后按空格。按 Esc 返回。</p>
+    </div>
+  </section>
+  <button id="play" hidden>播放开场</button>
+  <div class="cinema">
+    <button id="sound" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="mute" d="m16 9 6 6m0-6-6 6"/><path class="waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+      <span>开启原声</span>
+    </button>
+    <button id="skip">跳过开场<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 7 7-7 7M18 5v14"/></svg></button>
+  </div>
+</section>
+<main id="tree-app" inert>
+<!-- upstream:4-5 -->
+<div id="watermark"><span>MADE OF LIGHT &amp; LITTLE MEMORIES</span>抖音恐龙大王 · 免费分享，禁止倒卖</div>
+<div id="aim" aria-hidden="true"><img alt=""></div>
+<header class="topbar"><a class="brand" href="#opening"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0"/></svg><span>拾光圣诞<small>A LITTLE CHRISTMAS MAGIC</small></span></a><div class="top-actions"><button id="replay" class="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.7 7.4M3 4v7h7"/></svg>重播开场</button><button id="fullscreen" class="quiet" title="只看作品，按 Esc 退出全屏">全屏欣赏</button></div></header>
+<section class="intro"><div class="edition">CHRISTMAS, IN YOUR HANDS</div><h1>把回忆，<br>藏进一树星光。</h1><p>拖动旋转，滚轮缩放。<br>点亮一颗照片球，重温那一刻。</p>
+<div class="actions"><button class="upload-button" id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>放入我的照片</span></button>
+<button id="manage" class="quiet" hidden>管理照片</button></div>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div id="notice" role="status">照片仅在本页展示，刷新后需重新选择</div>
+<div id="photo-status" hidden></div></section>
+<!-- upstream:7-11 -->
+  <button id="guide-toggle" aria-expanded="false" aria-controls="gesture-guide" aria-label="手势指南"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83c-.85.35-1 .88-1 2M12 17h.01"/></svg>手势指南</button>
+  <button id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h2m4 0h12"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>设置</button>
+<!-- upstream:13-15 -->
+ <p id="gesture-feedback" role="status"></p>
+<!-- upstream:15-17 -->
+   <dt>先看摄像头小窗</dt><dd>让手腕和指尖完整入画。亮圈跟随食指，捏合时变绿。识别左右手相反时，在设置里交换左右手标签。</dd>
+   <dt>圣诞树 · 右手开合看照片</dt><dd>右手拇指和食指张成 L 形，其余三指收起。张开显示第 1 张，保持张开停留看图。两指合拢收回，再张开显示下一张。按相册顺序循环播放。</dd>
+   <dt>其他形态 · 右手选照片</dt><dd>右手张成 L 形，用食指瞄准照片球。看到金圈后捏合放大，松开归位。</dd>
+   <dt>双手比心，星光聚成爱心</dt><dd>两只食指在上方相碰，两只拇指在下方相碰，手腕分开。保持心形片刻。</dd>
+   <dt>拍掌，点亮烟花</dt><dd>双手在胸前分开，快速拍一下，随即分开。保持双掌合十可以收回圣诞树。</dd>
+<!-- upstream:17-26 -->
+<div id="compact-options"></div>
+<!-- upstream:26-28 -->
+ <label><input id="skeleton" type="checkbox" checked> 显示手部骨架 · 每手 21 点</label>
+ <label for="camera-scale">小窗大小</label>
+ <input id="camera-scale" type="range" min="120" max="360" step="10" value="260">
+</div>
+<!-- upstream:35-54 -->
+<details class="input-help"><summary>触屏和鼠标操作</summary><p>单指拖动旋转，双指捏合缩放。轻点照片球或缩略图看大图。电脑上可用滚轮缩放，方向键翻页，Esc 关闭。</p></details>
+<!-- upstream:55-59 -->
+ <button id="hide-camera" type="button" title="隐藏小窗，手势继续运行" aria-label="隐藏小窗，手势继续运行"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</aside>
+<nav class="shape-dock" aria-label="粒子形态"><button data-shape="tree" class="selected"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 10h3l-5 7h18l-5-7h3ZM12 17v5"/></svg></span>圣诞树</button><button data-shape="cloud"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q0 9-8 10 8 0 8 9 1-9 9-9-8-1-9-10Zm9-2v7m-3.5-3.5h7"/></svg></span>星光云</button><button data-shape="ring"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a9 9 0 1 0 4 0M9 3l6 4V3L9 7ZM7 10a5.5 5.5 0 1 0 10 0"/></svg></span>圣诞花环</button><button data-shape="heart"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 8.4 7Z"/></svg></span>爱心</button></nav>
+<!-- upstream:62-65 -->
+<dialog id="album" aria-labelledby="album-title">
+  <div class="album-row"><h2 id="album-title">管理照片 <small id="total"></small></h2><button id="close-album" aria-label="关闭相册"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p>选择位置调整播放顺序。照片仅在本页展示，刷新后需重新选择。</p>
+  <section id="photo-order-settings"><ol id="photo-order-list" aria-label="照片播放顺序"></ol></section>
+  <p id="album-info" role="status"></p>
+  <div class="album-row"><button id="group" class="quiet">更换整组</button><button id="append" class="upload-button">添加照片</button></div>
+</dialog>
+</main>
+<!-- scripts -->
+</body></html>
